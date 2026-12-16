@@ -1,0 +1,1 @@
+A simple, dynamically generated product catalog built using HTML, CSS, and JavaScript.
