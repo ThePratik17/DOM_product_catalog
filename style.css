@@ -1,0 +1,210 @@
+
+/* ------------------------------
+   1. Global styles
+------------------------------ */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f5f6f3;
+    color: #242923;
+    min-height: 100vh;
+    padding: 55px 7%;
+}
+
+/* ------------------------------
+   2. Page heading
+------------------------------ */
+
+h1 {
+    font-size: 2.8rem;
+    font-weight: 750;
+    letter-spacing: -1.5px;
+    margin-bottom: 12px;
+    color: #202820;
+}
+
+h1::after {
+    content: " ";
+    display: block;
+    width: 55px;
+    height: 4px;
+    background-color: #54866a;
+    border-radius: 10px;
+    margin-top: 18px;
+    margin-bottom: 38px;
+}
+
+/* ------------------------------
+   3. Product container
+------------------------------ */
+
+.product-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    max-width: 1250px;
+}
+
+/* ------------------------------
+   4. Individual product cards
+------------------------------ */
+
+.product-cards {
+    background-color: #ffffff;
+    border: 1px solid #e7eae5;
+    border-radius: 16px;
+    padding: 26px 24px;
+    min-height: 220px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    flex: 1 1 230px;
+    max-width: 350px;
+
+    transition: transform 0.2s;
+}
+
+/* ------------------------------
+   5. Hover effect
+------------------------------ */
+
+.product-cards:hover {
+    transform: scale(1.03);
+    border-color: #54866a;
+    background-color: #fbfdfb;
+}
+
+/* ------------------------------
+   6. Product name
+------------------------------ */
+
+.product-cards h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #26372b;
+    margin-bottom: 5px;
+}
+
+/* ------------------------------
+   7. Product price
+------------------------------ */
+
+.product-cards p:nth-of-type(1) {
+    font-size: 1.45rem;
+    font-weight: 750;
+    color: #385f47;
+}
+
+.product-cards p:nth-of-type(1)::before {
+    content: "Rs. ";
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* ------------------------------
+   8. Product category
+------------------------------ */
+
+.product-cards p:nth-of-type(2) {
+    font-size: 0.85rem;
+    color: #858d85;
+    letter-spacing: 0.4px;
+}
+
+/* ------------------------------
+   9. Stock availability
+------------------------------ */
+
+.product-cards p:nth-of-type(3) {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+
+    padding: 8px 12px;
+    border-radius: 30px;
+
+    font-size: 0.78rem;
+    font-weight: 650;
+    margin-top: auto;
+}
+
+.product-cards.in-stock p:nth-of-type(3) {
+    color: #267047;
+    background-color: #eaf5ed;
+}
+
+.product-cards.in-stock p:nth-of-type(3)::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: #3b9a61;
+    margin-right: 8px;
+}
+
+.product-cards.not-in-stock p:nth-of-type(3) {
+    color: #a45b37;
+    background-color: #fff1e9;
+    line-height: 1.5;
+}
+
+.product-cards.not-in-stock p:nth-of-type(3)::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: #d58a55;
+    margin-right: 8px;
+}
+
+/* ------------------------------
+   10. Summary section
+------------------------------ */
+
+.summary {
+    max-width: 1250px;
+    margin-top: 45px;
+    padding: 28px;
+    background-color: #ffffff;
+    border: 1px solid #e7eae5;
+    border-radius: 16px;
+}
+
+.summary h2 {
+    margin-bottom: 18px;
+    color: #26372b;
+}
+
+.summary p {
+    color: #626d63;
+    margin: 10px 0;
+    line-height: 1.5;
+}
+
+/* ------------------------------
+   11. Responsive layout
+------------------------------ */
+
+@media (max-width: 600px) {
+    body {
+        padding: 35px 6%;
+    }
+
+    .product-container {
+        flex-direction: column;
+    }
+
+    .product-cards {
+        max-width: none;
+        width: 100%;
+    }
+}
