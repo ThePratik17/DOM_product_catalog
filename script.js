@@ -76,50 +76,62 @@ for (let i = 0; i < products.length; i++) {
     product_container.appendChild(card);
 }
 
+
 const summarize = document.querySelector(".summary");
 
 const summary = document.createElement("h2");
- summary.textContent= "Inventory Summary:"
- summarize.appendChild(summary);
-
 const totalProducts = document.createElement("p");
-totalProducts.textContent = "Total number of Products: " + products.length;
-summarize.appendChild(totalProducts);
-
-const stock_check= products.filter((product)=> product.inStock);
-
 const inStockCount = document.createElement("p");
-inStockCount.textContent= "Number of products in stock: "+ stock_check.length ;
-summarize.appendChild(inStockCount);
-
 const outOfStockCount = document.createElement("p");
-outOfStockCount.textContent= "Number of products that are out of stock: "+ (products.length - stock_check.length) ;
-summarize.appendChild(outOfStockCount);
-
 const totalInventoryValue = document.createElement("p");
-totalInventoryValue.textContent= "Total Inventory Value: "+
-products.reduce((a,b)=>{
-a+=b.price;
-return a;
-}, 0) ;
-summarize.appendChild(totalInventoryValue);
-
-const av= (products.reduce((a,b)=>{
-a+=b.price;
-return a;
-}, 0))/products.length ;
-
 const averageProductCost = document.createElement("p");
-averageProductCost.textContent= "Average product price: "+av;
+
+// Append all elements just once
+summarize.appendChild(summary);
+summarize.appendChild(totalProducts);
+summarize.appendChild(inStockCount);
+summarize.appendChild(outOfStockCount);
+summarize.appendChild(totalInventoryValue);
 summarize.appendChild(averageProductCost);
 
+
+function updateSummary(products) {
+    summary.textContent = "Inventory Summary:";
+
+    totalProducts.textContent =
+        "Total number of Products: " + products.length;
+
+    const stock_check = products.filter((product) => product.inStock);
+
+    inStockCount.textContent =
+        "Number of products in stock: " + stock_check.length;
+
+    outOfStockCount.textContent =
+        "Number of products that are out of stock: " +
+        (products.length - stock_check.length);
+
+    const totalValue = products.reduce((a, b) => {
+        return a + b.price;
+    }, 0);
+
+    totalInventoryValue.textContent =
+        "Total Inventory Value: " + totalValue;
+
+    const av = products.length > 0 ? totalValue / products.length : 0;
+
+    averageProductCost.textContent =
+        "Average product price: " + av;
+}
+
+updateSummary(products);
 
 const form = document.querySelector("#form");
 
 form.addEventListener("submit", (event) => {
     event.preventDefault();
 
-const productName= document.querySelector("#Product-Name").value;
+const productNameInput = document.querySelector("#Product-Name");
+const productName= productNameInput.value;
 const price= Number(document.querySelector("#Price").value);
 const category= document.querySelector("#Category").value;
 const availability= document.querySelector("#Availability").checked;
@@ -134,5 +146,9 @@ const newProduct =
     products.push(newProduct);
     const newCard = createProductCard(newProduct);
     product_container.appendChild(newCard);
+     
+    updateSummary(products);
+    form.reset();
+    productNameInput.focus();
 });
 
