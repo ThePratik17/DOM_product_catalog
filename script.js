@@ -3,6 +3,7 @@ const product_container = document.querySelector(".product-container");
 
 const products = [
     {
+        id: 1,
         name: "Keyboard",
         price: 1500,
         category: "Electronics",
@@ -10,6 +11,7 @@ const products = [
     },
     
     {
+        id: 2,
         name: "Hoodie",
         price: 3000,
         category: "Clothes",
@@ -17,6 +19,7 @@ const products = [
     }, 
 
     {
+        id: 3,
         name: "Monitor",
         price: 25000,
         category: "Electronics",
@@ -24,6 +27,7 @@ const products = [
     },
 
     {
+        id: 4,
         name: "Gloves",
         price: 500,
         category: "Clothes",
@@ -31,12 +35,23 @@ const products = [
     },
 
     {
+        id: 5,
         name: "Diary",
         price: 1000,
         category: "Stationery",
         inStock: false
     }
 ];
+
+const emptyMessage = document.createElement("p");
+emptyMessage.textContent = "No products available. Add a product!";
+product_container.appendChild(emptyMessage);
+
+function updateEmptyState() {
+    emptyMessage.hidden = products.length !== 0;
+}
+
+let nextProductId = 6;
 
 function createProductCard(product) {
     const card = document.createElement("div");
@@ -67,6 +82,15 @@ function createProductCard(product) {
     }
     card.appendChild(inStock);
 
+    card.dataset.productId = product.id;
+
+
+    const deleteButton = document.createElement("button");
+    deleteButton.classList.add("delete-button");
+    deleteButton.type = "button";
+    deleteButton.textContent = "Delete";
+    card.appendChild(deleteButton);
+
     return card;
 }
 
@@ -76,6 +100,7 @@ for (let i = 0; i < products.length; i++) {
     product_container.appendChild(card);
 }
 
+updateEmptyState(products);
 
 const summarize = document.querySelector(".summary");
 
@@ -85,14 +110,6 @@ const inStockCount = document.createElement("p");
 const outOfStockCount = document.createElement("p");
 const totalInventoryValue = document.createElement("p");
 const averageProductCost = document.createElement("p");
-
-// Append all elements just once
-summarize.appendChild(summary);
-summarize.appendChild(totalProducts);
-summarize.appendChild(inStockCount);
-summarize.appendChild(outOfStockCount);
-summarize.appendChild(totalInventoryValue);
-summarize.appendChild(averageProductCost);
 
 
 function updateSummary(products) {
@@ -123,6 +140,13 @@ function updateSummary(products) {
         "Average product price: " + av;
 }
 
+summarize.appendChild(summary);
+summarize.appendChild(totalProducts);
+summarize.appendChild(inStockCount);
+summarize.appendChild(outOfStockCount);
+summarize.appendChild(totalInventoryValue);
+summarize.appendChild(averageProductCost);
+
 updateSummary(products);
 
 const form = document.querySelector("#form");
@@ -131,12 +155,27 @@ form.addEventListener("submit", (event) => {
     event.preventDefault();
 
 const productNameInput = document.querySelector("#Product-Name");
-const productName= productNameInput.value;
-const price= Number(document.querySelector("#Price").value);
-const category= document.querySelector("#Category").value;
+const productName= productNameInput.value.trim();
+const priceInput = document.querySelector("#Price");
+const price = Number(priceInput.value);
+const category= document.querySelector("#Category").value.trim();
 const availability= document.querySelector("#Availability").checked;
+if(productName===""){
+     alert("Please enter a valid product name.");
+     return ;
+}
+if(priceInput.value === "" ||price<0 || !Number.isFinite(price)){
+    alert("Please enter a valid price.");
+    return ;
+}
+
+if(category===""){
+     alert("Please enter a valid product category.");
+     return ;
+}
 const newProduct = 
     {
+        id: nextProductId++,
         name: productName,
         price: price,
         category: category,
@@ -148,7 +187,29 @@ const newProduct =
     product_container.appendChild(newCard);
      
     updateSummary(products);
+    updateEmptyState(products);
     form.reset();
     productNameInput.focus();
+});
+
+
+product_container.addEventListener("click", (event) => {
+    const deleteButton = event.target.closest(".delete-button");
+
+    if (!deleteButton) {
+        return;
+    }
+const card = deleteButton.closest(".product-cards");
+const productId = Number(card.dataset.productId);
+const productIndex = products.findIndex((product) => {
+    return product.id === productId;
+});
+if (productIndex === -1) {
+    return;
+}
+products.splice(productIndex, 1);
+card.remove();
+updateSummary(products);    
+updateEmptyState(products);
 });
 
