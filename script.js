@@ -149,10 +149,14 @@ summarize.appendChild(averageProductCost);
 
 updateSummary(products);
 
+const formMessage = document.querySelector("#form-message");
+
+
 const form = document.querySelector("#form");
 
 form.addEventListener("submit", (event) => {
     event.preventDefault();
+    formMessage.textContent = "";
 
 const productNameInput = document.querySelector("#Product-Name");
 const productName= productNameInput.value.trim();
@@ -160,18 +164,19 @@ const priceInput = document.querySelector("#Price");
 const price = Number(priceInput.value);
 const category= document.querySelector("#Category").value.trim();
 const availability= document.querySelector("#Availability").checked;
-if(productName===""){
-     alert("Please enter a valid product name.");
-     return ;
-}
-if(priceInput.value === "" ||price<0 || !Number.isFinite(price)){
-    alert("Please enter a valid price.");
-    return ;
+if (productName === "") {
+    formMessage.textContent = "Please enter a valid product name.";
+    return;
 }
 
-if(category===""){
-     alert("Please enter a valid product category.");
-     return ;
+if (priceInput.value === "" || price < 0 || !Number.isFinite(price)) {
+    formMessage.textContent = "Please enter a valid price.";
+    return;
+}
+
+if (category === "") {
+    formMessage.textContent = "Please enter a valid product category.";
+    return;
 }
 const newProduct = 
     {
@@ -189,6 +194,7 @@ const newProduct =
     updateSummary(products);
     updateEmptyState(products);
     form.reset();
+    formMessage.textContent = "Product added successfully!";
     productNameInput.focus();
 });
 
@@ -209,7 +215,8 @@ if (productIndex === -1) {
 }
 products.splice(productIndex, 1);
 card.remove();
-updateSummary(products);    
+updateSummary(products);
+formMessage.textContent = "Product deleted successfully!";    
 updateEmptyState(products);
 });
 
