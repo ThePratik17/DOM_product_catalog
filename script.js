@@ -195,6 +195,10 @@ const newProduct =
     updateEmptyState(products);
     form.reset();
     formMessage.textContent = "Product added successfully!";
+
+    setTimeout(() => {
+    formMessage.textContent = "";
+}, 2000);
     productNameInput.focus();
 });
 
@@ -217,6 +221,10 @@ products.splice(productIndex, 1);
 card.remove();
 updateSummary(products);
 formMessage.textContent = "Product deleted successfully!";    
+
+setTimeout(() => {
+    formMessage.textContent = "";
+}, 2000);
 updateEmptyState(products);
 });
 
