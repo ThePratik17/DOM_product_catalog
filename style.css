@@ -17,8 +17,9 @@ body {
     padding: 55px 7%;
 }
 
+
 /* ------------------------------
-   2. Page heading
+   2. Page headings
 ------------------------------ */
 
 h1 {
@@ -40,8 +41,102 @@ h1::after {
     margin-bottom: 38px;
 }
 
+
 /* ------------------------------
-   3. Product container
+   3. Product form
+------------------------------ */
+
+#form {
+    max-width: 520px;
+    margin-bottom: 45px;
+    padding: 28px;
+
+    background-color: #ffffff;
+    border: 1px solid #e7eae5;
+    border-radius: 16px;
+}
+
+#form label {
+    display: block;
+    margin-bottom: 8px;
+
+    color: #26372b;
+    font-weight: 600;
+}
+
+#Product-Name,
+#Price,
+#Category {
+    display: block;
+    width: 100%;
+
+    padding: 11px 12px;
+    margin-bottom: 18px;
+
+    border: 1px solid #d8dfd7;
+    border-radius: 8px;
+
+    font-size: 1rem;
+    color: #242923;
+}
+
+#Availability {
+    width: auto;
+    margin-bottom: 18px;
+}
+
+
+/* ------------------------------
+   4. Form buttons
+------------------------------ */
+
+#form button {
+    padding: 10px 18px;
+    margin-right: 8px;
+
+    border: 1px solid #54866a;
+    border-radius: 8px;
+
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#form button:nth-of-type(1) {
+    background-color: #54866a;
+    color: #ffffff;
+}
+
+#form button:nth-of-type(2) {
+    background-color: #eef3ee;
+    color: #385f47;
+    border-color: #d8e2d8;
+}
+
+#form button:nth-of-type(1):hover {
+    background-color: #385f47;
+    border-color: #385f47;
+}
+
+#form button:nth-of-type(2):hover {
+    background-color: #e0e9e1;
+}
+
+
+/* ------------------------------
+   5. Form feedback message
+------------------------------ */
+
+#form-message {
+    margin-top: 16px;
+
+    color: #626d63;
+    font-size: 1.9rem;
+    font-weight: 600;
+}
+
+
+/* ------------------------------
+   6. Product container
 ------------------------------ */
 
 .product-container {
@@ -51,8 +146,9 @@ h1::after {
     max-width: 1250px;
 }
 
+
 /* ------------------------------
-   4. Individual product cards
+   7. Individual product cards
 ------------------------------ */
 
 .product-cards {
@@ -72,8 +168,9 @@ h1::after {
     transition: transform 0.2s;
 }
 
+
 /* ------------------------------
-   5. Hover effect
+   8. Card hover effect
 ------------------------------ */
 
 .product-cards:hover {
@@ -82,8 +179,9 @@ h1::after {
     background-color: #fbfdfb;
 }
 
+
 /* ------------------------------
-   6. Product name
+   9. Product name
 ------------------------------ */
 
 .product-cards h3 {
@@ -93,8 +191,9 @@ h1::after {
     margin-bottom: 5px;
 }
 
+
 /* ------------------------------
-   7. Product price
+   10. Product price
 ------------------------------ */
 
 .product-cards p:nth-of-type(1) {
@@ -109,8 +208,9 @@ h1::after {
     font-weight: 500;
 }
 
+
 /* ------------------------------
-   8. Product category
+   11. Product category
 ------------------------------ */
 
 .product-cards p:nth-of-type(2) {
@@ -119,8 +219,9 @@ h1::after {
     letter-spacing: 0.4px;
 }
 
+
 /* ------------------------------
-   9. Stock availability
+   12. Stock availability
 ------------------------------ */
 
 .product-cards p:nth-of-type(3) {
@@ -166,14 +267,58 @@ h1::after {
     margin-right: 8px;
 }
 
+
 /* ------------------------------
-   10. Summary section
+   13. Delete button
+------------------------------ */
+
+.delete-button {
+    align-self: flex-start;
+
+    padding: 8px 14px;
+    margin-top: 5px;
+
+    background-color: #fff1e9;
+    color: #a45b37;
+
+    border: 1px solid #e8cdbf;
+    border-radius: 8px;
+
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.delete-button:hover {
+    background-color: #fce3d7;
+}
+
+
+/* ------------------------------
+   14. Empty catalog message
+------------------------------ */
+
+.product-container > p {
+    width: 100%;
+    padding: 24px;
+
+    background-color: #ffffff;
+    border: 1px dashed #cbd8cd;
+    border-radius: 12px;
+
+    color: #626d63;
+    text-align: center;
+}
+
+
+/* ------------------------------
+   15. Summary section
 ------------------------------ */
 
 .summary {
     max-width: 1250px;
     margin-top: 45px;
     padding: 28px;
+
     background-color: #ffffff;
     border: 1px solid #e7eae5;
     border-radius: 16px;
@@ -190,8 +335,9 @@ h1::after {
     line-height: 1.5;
 }
 
+
 /* ------------------------------
-   11. Responsive layout
+   16. Responsive layout
 ------------------------------ */
 
 @media (max-width: 600px) {
